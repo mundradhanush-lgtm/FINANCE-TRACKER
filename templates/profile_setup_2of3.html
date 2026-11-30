@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="/static/profile_setup_2of3.css">
+        <title>PROFILE SETUP 2 OF 3</title>
+    </head>
+    <body>
+        <h1>
+            <img src="static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo"><br>
+            Add your assets
+        </h1>
+        <p>List things you own and their estimated current value.</p>
+        <div class="border_2">
+            <div class="asset_name_type_row">
+                <div class="asset_field">
+                    <label for="asset_name">Asset name</label>
+                    <input 
+                        id="asset_name" 
+                        name="asset_name"
+                        type="text" 
+                        placeholder="e.g. Family home" 
+                        required
+                    >
+                </div>
+                <div class="asset_field">
+                    <label for="asset_type">Asset type</label>
+                    <select id="asset_type" name="asset_type" required>
+                        <option value="" selected disabled>Choose asset type</option>
+                        <option value="property">Property</option>
+                        <option value="vehicle">Vehicle</option>
+                        <option value="investments">Investments</option>
+                        <option value="valuables">Valuables</option>
+                        <option value="business">Business</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="asset_field value_field">
+                <label for="current_value">Estimated current value</label>
+                <input 
+                    id="current_value" 
+                    name="current_value"
+                    type="number" 
+                    min="0" 
+                    step="any"
+                    placeholder="Enter amount" 
+                    required>
+            </div>
+            <div class="currency_alert">
+                <div class="currency">
+                    <p>Curreny: the one you selected on the previous step.</p>
+                </div>
+                <p>Examples: property, vehicle, investments or other valuable items</p>
+                <button><b>+ Add another asset</b></button><br>
+            </div>
+        </div>
+        <p>Cash savings are entered on the next step.</p><br>
+        <div class="setup-actions">
+            <a class="skip" href=""><b>Skip for now</b></a>
+            <a class="continue" href="/profile_setup_3of3">Continue</a>
+        </div>
+        <p>You can update your assets later</p>
+    </body>
+</html>

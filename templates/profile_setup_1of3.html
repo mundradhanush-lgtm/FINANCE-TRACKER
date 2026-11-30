@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="/static/profile_setup_1of3.css">
+        <title>PROFILE SETUP 1 OF 3</title>
+    </head>
+    <body>
+        <h1>
+            <img src="static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo"><br>
+            Let's personalize your setup
+        </h1>
+        <p>A little information helps organize your finances</p>
+        <div class="information">
+            <label for="work_type">What best describes your work?</label><br>
+            <select id="work_type" name="work_type" required>
+                <option value="" selected disabled>Choose your work type</option>
+                <option value="student">Student</option>
+                <option value="employed">Employed</option>
+                <option value="self_employed">Self-employed</option>
+                <option value="business_owner">Business owner</option>
+                <option value="other">Other</option>
+            </select><br>
+            <div class="currency-income-row">
+                <div class="currency-field">
+                    <label for="currency">Currency</label><br>
+                    <select id="currency" name="currency" required>
+                        <option value="" selected disabled>Choose currency</option>
+                    </select>
+                </div>
+                <div class="income">
+                    <label for="monthly_income">Average monthly income</label><br>
+                    <input
+                        id="monthly_income"
+                        name="monthly_income"
+                        type="number"
+                        step="any"
+                        min="0"
+                        placeholder="Enter Amount"
+                        required
+                    >
+                </div>
+            </div>
+            <p>If you don't currently earn, you can enter 0.</p>
+        </div>
+        <a class="continue" href="/profile_setup_2of3">Continue</a>
+        <p>You can rewiew your details before finishing setup</p>
+    </body>
+</html>

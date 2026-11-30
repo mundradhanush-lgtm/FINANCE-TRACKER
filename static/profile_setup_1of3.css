@@ -1,0 +1,74 @@
+body{
+    padding-bottom:25px;
+    padding-top:20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    min-height:100vh;
+    border-color:#000000;
+    box-shadow:0px 0px 100px rgba(184, 178, 178, 0.4);
+    border-radius:15px;
+    margin:200px;
+}
+
+p{
+    color:grey;
+    margin-bottom:50px;
+}
+
+h1{
+    margin-bottom:5px;
+}
+
+.information{
+    text-align: left;
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;   
+}
+
+#work_type {
+    width: 100%;
+    max-width: 700px;
+    height: 45px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: white;
+    font: inherit;
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+.currency-income-row {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.currency-field,
+.income {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+#currency,
+#monthly_income {
+    width: 100%;
+    height: 45px;
+    box-sizing: border-box;
+    margin-top:10px;
+}
+
+.continue{
+    color:#ffffff;
+    text-decoration:none;
+    padding:15px 200px;
+    background-color:#20583F;
+    border-radius:15px;
+    margin-bottom:20px;
+}

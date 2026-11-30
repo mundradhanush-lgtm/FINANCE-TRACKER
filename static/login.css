@@ -14,12 +14,11 @@ body{
 }
 
 h1{
-    margin-bottom:0px;
+    margin-bottom:5px;
 }
 
 p{
     color:grey;
-    margin-top:10px;
 }
 
 .login{
@@ -58,7 +57,7 @@ input {
 }
 
 .create{
-   padding:15px 300px;
+   padding:15px 200px;
    background-color:#20583F;
    color:#ffffff;
    border-color:#000000;

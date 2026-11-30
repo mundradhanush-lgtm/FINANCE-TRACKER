@@ -13,6 +13,14 @@ def email_verification():
 @app.route("/login")
 def login():
     return render_template("login.html")
-
+@app.route("/profile_setup_1of3")
+def profile_setup_1of3():
+    return render_template("profile_setup_1of3.html")
+@app.route("/profile_setup_2of3")
+def profile_setup_2of3():
+    return render_template("profile_setup_2of3.html")
+@app.route("/profile_setup_3of3")
+def profile_setup_3of3():
+    return render_template("profile_setup_3of3.html")
 if(__name__=="__main__"):
     app.run()
