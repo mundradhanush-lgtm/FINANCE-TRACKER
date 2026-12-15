@@ -1,3 +1,7 @@
+*{
+    box-sizing:border-box;
+}
+
 body{
     padding-bottom:25px;
     padding-top:20px;
@@ -25,6 +29,7 @@ p{
 
 h1{
     margin-bottom:5px;
+    margin-top:1px;
 }
 
 .asset_name_type_row{

@@ -1,3 +1,7 @@
+*{
+    box-sizing:border-box;
+}
+
 body{
     padding-bottom:25px;
     padding-top:20px;
@@ -15,10 +19,11 @@ body{
 
 p{
     color:grey;
-    margin-bottom:50px;
+    margin-bottom:30px;
 }
 
 h1{
+    margin-top:1px;
     margin-bottom:5px;
 }
 

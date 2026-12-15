@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/static/profile_setup_3of3.css">
+        <title>PROFILE SETUP 3 OF 3</title>
+    </head>
+    <body>
+        <h1>
+            <img src="/static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo">
+        </h1>
+        <p>PROFILE SETUP 3 OF 3</p>
+        <h1>
+            Set your starting savings
+        </h1>
+        <p>Enter your current savings across cash and bank accounts</p>
+        <div class="left">
+            <label for="amount">Starting savings amount</label>
+            <input
+                id="amount"
+                name="amount"
+                type="number"
+                min="0"
+                step="any"
+                placeholder="Enter amount"
+                required
+            >
+            <div class="two_para">
+                <p>Include your bank account balances and any cash savings. Enter 0 if you have none.<br>
+                The currency would be the one you selected in the previous pages.</p>
+            </div>
+            <div class="fix_opening_balance">
+                <strong>This becomes your fixed opening balance</strong>
+                <p>Your dashoard balance will update as you record income and spending.</p>
+            </div>
+            <p>Keep assets such as property and vehicles in the previous step.</p>
+        </div>
+        <div class="setup">
+            <a class="back" href="/profile_setup_2of3"><b>Back to assets</b></a>
+            <a class="complete" href="/dashboard">Complete setup</a><br>
+        </div>
+        <p>The starting amount is locked after you finish setup</p>
+    </body>
+</html>

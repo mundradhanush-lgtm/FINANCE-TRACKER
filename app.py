@@ -22,5 +22,11 @@ def profile_setup_2of3():
 @app.route("/profile_setup_3of3")
 def profile_setup_3of3():
     return render_template("profile_setup_3of3.html")
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+@app.route("/assets")
+def assets():
+    return render_template("assets.html")
 if(__name__=="__main__"):
     app.run()
