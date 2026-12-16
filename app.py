@@ -28,5 +28,9 @@ def dashboard():
 @app.route("/assets")
 def assets():
     return render_template("assets.html")
+@app.route("/history")
+def history():
+    return render_template("history.html")
+
 if(__name__=="__main__"):
     app.run()

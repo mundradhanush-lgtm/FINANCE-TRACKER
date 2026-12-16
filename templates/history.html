@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/static/history.css">
+        <title>HISTORY</title>
+    </head>
+    <body>
+        <div class="dashboard">
+            <div class="sidebar">
+                <div class="sidebar_title">NAVIGATION</div>
+                <nav>
+                    <a class="nav_link" href="/dashboard">
+                        <div class="nav_icon">▦</div>
+                        Dashboard
+                    </a>
+                    <a class="nav_link" href="/assets">
+                        <div class="nav_icon">◇</div>
+                        Assets
+                    </a>
+                    <a class="nav_link_active" href="/history">
+                        <div class="nav_icon">↻</div>
+                        History
+                    </a>
+                </nav>
+                <div class="account">
+                    <div class="account_circle">FT</div>
+                    <div>
+                        <strong>My account</strong>
+                        <p>Personal finance</p>
+                    </div>
+                </div>
+            </div>
+            <div class="main">
+                <div class="top_bar">
+                    <div class="logo">
+                        <div class="logo_box">FT</div>
+                        <strong>Finance Tracker</strong>
+                    </div>
+                    <div class="user_name">
+                        <span>My account</span>
+                        <div class="user_circle">👤</div>
+                    </div>
+                </div>
+                <div class="page_heading">
+                    <h1>Transaction history</h1>
+                    <p>Review your income and expenses, including when each was recorded.</p>
+                </div>
+                <div class="month_heading">
+                    <h2>This month</h2>
+                    <span>December 2026</span>
+                </div>
+                <div class="month_boxes">
+                    <div class="month_box">
+                        <p>Income</p>
+                        <strong>No income yet</strong>
+                        <small>Added income will appear here</small>
+                    </div>
+                    <div class="month_box">
+                        <p>Expenses</p>
+                        <strong>No expenses yet</strong>
+                        <small>Added expenses will appear here</small>
+                    </div>
+                    <div class="month_box">
+                        <p>Net for the month</p>
+                        <strong>Waiting for entries</strong>
+                        <small>Income minus expenses</small>
+                    </div>
+                </div>
+                <div class="transactions_heading">
+                    <h2>All transactions</h2>
+                </div>
+                <div class="filters">
+                    <select name="type" aria-label="Filter by type">
+                        <option value="">All types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <select name="category" aria-label="Filter by category">
+                        <option value="">All categories</option>
+                    </select>
+                    <input
+                        type="search"
+                        name="search"
+                        placeholder="Search transactions"
+                        aria-label="Search transactions"
+                    >
+                </div>
+                <div class="transaction_list">
+                    <div class="transaction_list_titles">
+                        <strong>DESCRIPTION</strong>
+                        <strong>CATEGORY</strong>
+                        <strong>TYPE</strong>
+                        <strong>AMOUNT</strong>
+                        <strong>DATE &amp; Time</strong>
+                    </div>
+                    <div class="empty_transactions">
+                        <div class="history_icon">↻</div>
+                        <strong>No transactions yet</strong>
+                        <p>When you add income or expenses, they'll appear here.</p>
+                        <p>Each transaction will show its amount and the date and time it was entered.</p>
+                    </div>
+                </div>
+                <div class="history_note">
+                    Use the filters to find the transactions by type or category.
+                    Your recorded date and time will be shown for each entry.
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
