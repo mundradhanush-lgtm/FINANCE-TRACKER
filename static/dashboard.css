@@ -223,6 +223,10 @@ body{
 }
 
 .add_button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:50px;
     padding:15px 20px;
     color:#20583f;
     background-color:#ffffff;
@@ -230,6 +234,7 @@ body{
     border-radius:10px;
     font-size:15px;
     font-weight:bold;
+    text-decoration:none;
     cursor:pointer;
 }
 
@@ -370,5 +375,9 @@ body{
 
     .section_title{
         gap:10px;
+    }
+
+    .user_name span{
+        display:none;
     }
 }

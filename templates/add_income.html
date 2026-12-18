@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add income</title>
+    <link rel="stylesheet" href="/static/add_income.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar_title">NAVIGATION</div>
+            <nav class="nav_links">
+                <a class="nav_link" href="/dashboard">
+                    <div class="nav_icon">▦</div>
+                    Dashboard
+                </a>
+                <a class="nav_link" href="/asset_manager">
+                    <div class="nav_icon">◇</div>
+                    Assets
+                </a>
+                <a class="nav_link" href="/history">
+                    <div class="nav_icon">↻</div>
+                    History
+                </a>
+            </nav>
+            <div class="account">
+                <div class="account_circle">FT</div>
+                <div>
+                    <strong>My account</strong>
+                    <p>Personal finance</p>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="top_bar">
+                <div class="logo">
+                    <div class="logo_box">FT</div>
+                    <strong>Finance Tracker</strong>
+                </div>
+                <div class="user_name">
+                    <span>My account</span>
+                    <div class="user_circle">👤</div>
+                </div>
+            </div>
+            <div class="page_heading">
+                <h1>Add income</h1>
+                <p>Record money you received and keep your monthly totals current.</p>
+            </div>
+            <div class="transaction_form_box">
+                <h2>Income details</h2>
+                <form action="/add_income" method="POST">
+                    <div class="form_group">
+                        <label for="income_amount">Amount</label>
+                        <input id="income_amount" name="amount" type="number" min="0" step="0.01" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="income_category">Income type</label>
+                        <div class="category_box">
+                            <select id="income_category" name="category" required>
+                                <option value="" selected disabled>Choose an income type</option>
+                                <option value="salary">Salary</option>
+                                <option value="gift">Gift</option>
+                                <option value="investment">Investment</option>
+                                <option value="allowance">Allowance</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="category_arrow">⌄</div>
+                        </div>
+                    </div>
+                    <div class="form_group">
+                        <label for="income_description">Description</label>
+                        <input id="income_description" name="description" type="text" placeholder="What was this income for?">
+                    </div>
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="income_date">Date</label>
+                            <input id="income_date" name="date" type="date" required>
+                        </div>
+                        <div class="form_group">
+                            <label for="income_time">Time</label>
+                            <input id="income_time" name="time" type="time" required>
+                        </div>
+                    </div>
+                    <div class="form_buttons">
+                        <button type="submit">Save income</button>
+                        <a href="/dashboard">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

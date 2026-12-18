@@ -31,6 +31,20 @@ def assets():
 @app.route("/history")
 def history():
     return render_template("history.html")
-
+@app.route("/asset_manager")
+def asset_manager():
+    return render_template("asset_manager.html")
+@app.route("/add_asset")
+def add_asset():
+    return render_template("add_asset.html")
+@app.route("/add_income")
+def add_income():
+    return render_template("add_income.html")
+@app.route("/add_expenses")
+def add_expenses():
+    return render_template("add_expenses.html")
+@app.route("/edit")
+def edit():
+    return render_template("edit.html")
 if(__name__=="__main__"):
     app.run()

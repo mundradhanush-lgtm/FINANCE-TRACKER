@@ -1,0 +1,382 @@
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:20px;
+    background-color:#f4f7f5;
+    color:#25332b;
+    font-family:Arial, sans-serif;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:210px minmax(0, 1fr);
+    min-height:calc(100vh - 40px);
+    overflow:hidden;
+    background-color:#ffffff;
+    border:1px solid #e2e9e4;
+    border-radius:20px;
+}
+
+.sidebar{
+    display:flex;
+    flex-direction:column;
+    padding:40px 20px 20px;
+    background-color:#fbfcfb;
+    border-right:1px solid #e4eae6;
+}
+
+.sidebar_title{
+    margin:20px 10px;
+    color:#87928a;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.nav_links{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.nav_link,
+.nav_link_active{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    min-height:50px;
+    padding:15px;
+    border-radius:10px;
+    color:#59665e;
+    text-decoration:none;
+}
+
+.nav_link_active,
+.nav_link:hover{
+    color:#20583f;
+    background-color:#edf5ef;
+}
+
+.nav_icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:20px;
+    flex-shrink:0;
+    font-size:20px;
+}
+
+.account{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:auto;
+    padding:10px;
+    color:#25332b;
+}
+
+.account_circle,
+.logo_box,
+.user_circle{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    color:#20583f;
+    background-color:#edf5ef;
+    font-weight:bold;
+}
+
+.account_circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+}
+
+.account p{
+    margin:5px 0 0;
+    color:#87928a;
+    font-size:12px;
+}
+
+.main{
+    min-width:0;
+    padding:20px 25px 30px;
+}
+
+.top_bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:70px;
+    padding-bottom:20px;
+    border-bottom:1px solid #e4eae6;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#20583f;
+    font-size:19px;
+}
+
+.logo_box{
+    width:45px;
+    height:45px;
+    border-radius:15px;
+}
+
+.user_name{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#657169;
+    font-size:15px;
+}
+
+.user_circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    font-size:20px;
+}
+
+.page_heading{
+    margin:30px 0 25px;
+}
+
+.page_heading h1{
+    margin:0;
+    color:#202d25;
+    font-size:30px;
+}
+
+.page_heading p{
+    margin:10px 0 0;
+    color:#7b867f;
+    font-size:15px;
+}
+
+.total_assets_box{
+    padding:25px 30px;
+    color:#ffffff;
+    background-color:#20583f;
+    border-radius:15px;
+}
+
+.small_heading{
+    color:#d6e9dc;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.total_assets_box h2{
+    margin:15px 0 5px;
+    font-size:28px;
+}
+
+.total_assets_box p{
+    margin:0;
+    color:#d6e9dc;
+    font-size:14px;
+}
+
+.assets_heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    margin:25px 0 20px;
+}
+
+.empty_assets{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:220px;
+    margin-top:15px;
+    padding:25px;
+    text-align:center;
+    border:1px solid #e3e9e4;
+    border-radius:15px;
+}
+
+.asset_icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:60px;
+    height:60px;
+    margin-bottom:15px;
+    color:#2f7655;
+    background-color:#edf5ef;
+    border-radius:50%;
+    font-size:25px;
+}
+
+.empty_assets strong{
+    font-size:20px;
+}
+
+.empty_assets p{
+    margin:10px 0;
+    color:#7b867f;
+    font-size:15px;
+}
+
+.first_asset_button{
+    margin-top:10px;
+    padding:12px 18px;
+    color:#ffffff;
+    background-color:#20583f;
+    border-radius:9px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.assets_heading h2{
+    margin:0;
+    font-size:21px;
+}
+
+.add_asset_button{
+    padding:14px 20px;
+    color:#ffffff;
+    background-color:#20583f;
+    border-radius:9px;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+.add_asset_button:hover{
+    background-color:#174630;
+}
+
+.asset_list{
+    min-width:0;
+}
+
+.asset_list_titles,
+.asset_row{
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1.2fr 0.8fr;
+    align-items:center;
+    gap:15px;
+    padding:15px 25px;
+}
+
+.asset_list_titles{
+    min-height:48px;
+    color:#77827a;
+    background-color:#f6f9f7;
+    border-radius:8px;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.asset_row{
+    min-height:72px;
+    border-bottom:1px solid #e7ece8;
+    color:#59665e;
+    font-size:14px;
+}
+
+.asset_name{
+    color:#25332b;
+    font-weight:bold;
+}
+
+.asset_actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.asset_actions a,
+.asset_actions button{
+    padding:0;
+    color:#20583f;
+    background:none;
+    border:0;
+    font:inherit;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.asset_actions button{
+    color:#a94b42;
+}
+
+.assets_note{
+    margin-top:25px;
+    padding:18px 20px;
+    color:#20583f;
+    background-color:#edf5ef;
+    border-radius:10px;
+    font-size:13px;
+    line-height:1.5;
+}
+
+@media(max-width:800px){
+    body{
+        padding:10px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        padding:15px;
+        border-right:0;
+        border-bottom:1px solid #e4eae6;
+    }
+
+    .sidebar_title{
+        margin:5px 10px 15px;
+    }
+
+    .nav_links{
+        flex-direction:row;
+        flex-wrap:wrap;
+    }
+
+    .account{
+        display:none;
+    }
+
+    .main{
+        padding:20px;
+    }
+
+    .asset_list{
+        overflow-x:auto;
+    }
+
+    .asset_list_titles,
+    .asset_row{
+        min-width:700px;
+    }
+}
+
+@media(max-width:500px){
+    .main{
+        padding:15px;
+    }
+
+    .user_name span{
+        display:none;
+    }
+
+    .asset_list_titles,
+    .asset_row{
+        padding-right:15px;
+        padding-left:15px;
+    }
+}

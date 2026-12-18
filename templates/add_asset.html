@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add asset</title>
+    <link rel="stylesheet" href="/static/add_asset.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar_title">NAVIGATION</div>
+            <nav class="nav_links">
+                <a class="nav_link" href="/dashboard">
+                    <div class="nav_icon">▦</div>
+                    Dashboard
+                </a>
+                <a class="nav_link_active" href="/asset_manager">
+                    <div class="nav_icon">◇</div>
+                    Assets
+                </a>
+                <a class="nav_link" href="/history">
+                    <div class="nav_icon">↻</div>
+                    History
+                </a>
+            </nav>
+            <div class="account">
+                <div class="account_circle">FT</div>
+                <div>
+                    <strong>My account</strong>
+                    <p>Personal finance</p>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="top_bar">
+                <div class="logo">
+                    <div class="logo_box">FT</div>
+                    <strong>Finance Tracker</strong>
+                </div>
+                <div class="user_name">
+                    <span>My account</span>
+                    <div class="user_circle">👤</div>
+                </div>
+            </div>
+            <div class="page_heading">
+                <h1>Add asset</h1>
+                <p>Add something you own to your asset list.</p>
+            </div>
+            <div class="asset_form_box">
+                <h2>Asset details</h2>
+                <form action="/add_asset" method="POST">
+                    <div class="form_group">
+                        <label for="asset_name">Asset name</label>
+                        <input id="asset_name" name="name" type="text" placeholder="Enter asset name" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="asset_type">Asset type</label>
+                        <div class="asset_type_box">
+                            <select id="asset_type" name="type" required>
+                                <option value="" selected disabled>Choose an asset type</option>
+                                <option value="cash_savings">Cash and savings</option>
+                                <option value="property">Property</option>
+                                <option value="vehicle">Vehicle</option>
+                                <option value="investment">Investment</option>
+                                <option value="valuable_item">Valuable item</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="asset_type_arrow">⌄</div>
+                        </div>
+                    </div>
+                    <div class="form_group">
+                        <label for="asset_value">Estimated value</label>
+                        <input id="asset_value" name="value" type="number" min="0" step="0.01" placeholder="Enter estimated value" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="asset_notes">Notes (optional)</label>
+                        <textarea id="asset_notes" name="notes" rows="4" placeholder="Add a note about this asset"></textarea>
+                    </div>
+                    <div class="form_buttons">
+                        <button type="submit">Save asset</button>
+                        <a href="/asset_manager">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

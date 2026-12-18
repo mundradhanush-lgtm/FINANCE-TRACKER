@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add expense</title>
+    <link rel="stylesheet" href="/static/add_expenses.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar_title">NAVIGATION</div>
+            <nav class="nav_links">
+                <a class="nav_link" href="/dashboard">
+                    <div class="nav_icon">▦</div>
+                    Dashboard
+                </a>
+                <a class="nav_link" href="/asset_manager">
+                    <div class="nav_icon">◇</div>
+                    Assets
+                </a>
+                <a class="nav_link" href="/history">
+                    <div class="nav_icon">↻</div>
+                    History
+                </a>
+            </nav>
+            <div class="account">
+                <div class="account_circle">FT</div>
+                <div>
+                    <strong>My account</strong>
+                    <p>Personal finance</p>
+                </div>
+            </div>
+        </div>
+        <div class="main">
+            <div class="top_bar">
+                <div class="logo">
+                    <div class="logo_box">FT</div>
+                    <strong>Finance Tracker</strong>
+                </div>
+                <div class="user_name">
+                    <span>My account</span>
+                    <div class="user_circle">👤</div>
+                </div>
+            </div>
+            <div class="page_heading">
+                <h1>Add expense</h1>
+                <p>Record what you spent and keep your monthly totals current.</p>
+            </div>
+            <div class="transaction_form_box">
+                <h2>Expense details</h2>
+                <form action="/add_expenses" method="POST">
+                    <div class="form_group">
+                        <label for="expense_amount">Amount</label>
+                        <input id="expense_amount" name="amount" type="number" min="0" step="0.01" placeholder="Enter amount" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="expense_category">Expense type</label>
+                        <div class="category_box">
+                            <select id="expense_category" name="category" required>
+                                <option value="" selected disabled>Choose an expense type</option>
+                                <option value="groceries">Groceries</option>
+                                <option value="transport">Transport</option>
+                                <option value="housing">Housing</option>
+                                <option value="food">Food</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="category_arrow">⌄</div>
+                        </div>
+                    </div>
+                    <div class="form_group">
+                        <label for="expense_description">Description</label>
+                        <input id="expense_description" name="description" type="text" placeholder="What was this expense for?">
+                    </div>
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="expense_date">Date</label>
+                            <input id="expense_date" name="date" type="date" required>
+                        </div>
+                        <div class="form_group">
+                            <label for="expense_time">Time</label>
+                            <input id="expense_time" name="time" type="time" required>
+                        </div>
+                    </div>
+                    <div class="form_buttons">
+                        <button type="submit">Save expense</button>
+                        <a href="/dashboard">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

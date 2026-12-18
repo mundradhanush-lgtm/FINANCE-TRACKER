@@ -1,98 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/static/dashboard.css">
-        <title>DASHBOARD</title>
-    </head>
-    <body>
-        <div class="dashboard">
-            <div class="sidebar">
-                <p class="sidebar_title">NAVIGATION</p>
-                <nav>
-                    <a class="nav_link_active" href="/dashboard">
-                        <div class="nav_icon">▦</div>
-                        Dashboard
-                    </a>
-                    <a class="nav_link" href="/assets">
-                        <div class="nav_icon">◇</div>
-                        Assets
-                    </a>
-                    <a class="nav_link" href="/history">
-                        <div class="nav_icon">↻</div>
-                        History
-                    </a>
-                </nav>
-                <div class="account">
-                    <div class="account_circle">FT</div>
-                    <div>
-                        <strong>My account</strong>
-                        <p>Personal finance</p>
-                    </div>
-                </div>
-            </div>
-            <div class="main">
-                <div class="top_bar">
-                    <div class="logo">
-                        <div class="logo_box">FT</div>
-                        <strong>Finance Tracker</strong>
-                    </div>
-                    <div class="user_name">
-                        <span>My account</span>
-                        <div class="user_circle">👤</div>
-                    </div>
-                </div>
-                <div class="Welcome">
-                    <h1>Welcome to the dashboard</h1>
-                    <p>Your finance overview will take shape as you start tracking</p>
-                </div>
-                <div class="balance_box">
-                    <div class="small_heading">Total current value</div>
-                    <h2>Not available yet</h2>
-                    <p>Your available balance and assets from setup are included in this total.</p>
-                    <div class="small_note">Your total will appear here when your starting details are saved.</div>
-                </div>
-                <div class="assets_note">
-                    The assets you added during setup are included in your total current value.
-                </div>
-                <div class="add_buttons">
-                    <button class="add_button" type="button">- &nbsp; Add expense</button>
-                    <button class="add_button" type="button">+ &nbsp; Add income</button>
-                </div>
-                <div class="month_section">
-                    <div class="section_title">
-                        <h2>This month</h2>
-                        <span>December 2026</span>
-                    </div>
-                    <div class="month_boxes">
-                        <div class="month_box">
-                            <p>Income</p>
-                            <strong>No entries yet</strong>
-                            <small>Add income to see them summarized here</small>
-                        </div>
-                        <div class="month_box">
-                            <p>Expenses</p>
-                            <strong>No entries yet</strong>
-                            <small>Add expenses to see them summarized here</small>
-                        </div>
-                        <div class="month_box">
-                            <p>Profit or loss</p>
-                            <strong>Waiting for entries</strong>
-                            <small>Your monthly result will show here</small>
-                        </div>
-                    </div>
-                </div>
-                <div class="activity">
-                    <h2>Recent activity</h2>
-                    <div class="empty_message">
-                        <div class="plus_circle">+</div>
-                        <strong>Nothing recorded yet</strong>
-                        <p>Your income and expenses will appear here after you add your first entry.</p>
-                        <p>Each entry will include its amount and the date and time it was added</p>
-                    </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <title>DASHBOARD</title>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <p class="sidebar_title">NAVIGATION</p>
+            <nav>
+                <a class="nav_link_active" href="/dashboard">
+                    <div class="nav_icon">▦</div>
+                    Dashboard
+                </a>
+                <a class="nav_link" href="/asset_manager">
+                    <div class="nav_icon">◇</div>
+                    Assets
+                </a>
+                <a class="nav_link" href="/history">
+                    <div class="nav_icon">↻</div>
+                    History
+                </a>
+            </nav>
+            <div class="account">
+                <div class="account_circle">FT</div>
+                <div>
+                    <strong>My account</strong>
+                    <p>Personal finance</p>
                 </div>
             </div>
         </div>
-    </body>
+        <div class="main">
+            <div class="top_bar">
+                <div class="logo">
+                    <div class="logo_box">FT</div>
+                    <strong>Finance Tracker</strong>
+                </div>
+                <div class="user_name">
+                    <span>My account</span>
+                    <div class="user_circle">👤</div>
+                </div>
+            </div>
+            <div class="Welcome">
+                <h1>Welcome to the dashboard</h1>
+                <p>Your finance overview will take shape as you start tracking</p>
+            </div>
+            <div class="balance_box">
+                <div class="small_heading">Total current value</div>
+                <h2>Not available yet</h2>
+                <p>Your available balance and assets from setup are included in this total.</p>
+                <div class="small_note">Your total will appear here when your starting details are saved.</div>
+            </div>
+            <div class="assets_note">
+                The assets you added during setup are included in your total current value.
+            </div>
+            <div class="add_buttons">
+                <a class="add_button" href="/add_expenses">− &nbsp; Add expense</a>
+
+                <a class="add_button" href="/add_income">+ &nbsp; Add income</a>
+            </div>
+            <div class="month_section">
+                <div class="section_title">
+                    <h2>This month</h2>
+                    <span>December 2026</span>
+                </div>
+                <div class="month_boxes">
+                    <div class="month_box">
+                        <p>Income</p>
+                        <strong>No entries yet</strong>
+                        <small>Add income to see it summarized here</small>
+                    </div>
+                    <div class="month_box">
+                        <p>Expenses</p>
+                        <strong>No entries yet</strong>
+                        <small>Add expenses to see them summarized here</small>
+                    </div>
+                    <div class="month_box">
+                        <p>Profit or loss</p>
+                        <strong>Waiting for entries</strong>
+                        <small>Your monthly result will show here</small>
+                    </div>
+                </div>
+            </div>
+            <div class="activity">
+                <h2>Recent activity</h2>
+                <div class="empty_message">
+                    <div class="plus_circle">+</div>
+                    <strong>Nothing recorded yet</strong>
+                    <p>Your income and expenses will appear here after you add your first entry.</p>
+                    <p>Each entry will include its amount and the date and time it was added.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
 </html>

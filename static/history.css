@@ -84,7 +84,6 @@ body{
 
 .account_circle,
 .logo_box,
-.plus_circle,
 .user_circle{
     display:flex;
     align-items:center;
@@ -140,6 +139,7 @@ body{
     display:flex;
     align-items:center;
     gap:10px;
+    font-size:15px;
 }
 
 .user_circle{
@@ -149,109 +149,36 @@ body{
     font-size:20px;
 }
 
-.Welcome,
 .page_heading{
     margin:30px 0 25px;
 }
 
-.Welcome h1,
 .page_heading h1{
     margin:0;
     color:#202d25;
     font-size:30px;
 }
 
-.Welcome p,
 .page_heading p{
     margin:10px 0 0;
     color:#7b867f;
     font-size:15px;
 }
 
-.balance_box,
-.total_assets_box{
-    min-height:200px;
-    padding:30px 35px;
-    color:#ffffff;
-    background-color:#20583f;
-    border-radius:15px;
-}
-
-.small_heading{
-    color:#88938c;
-    font-size:10px;
-    font-weight:bold;
-    letter-spacing:1px;
-    text-transform:uppercase;
-}
-
-.balance_box .small_heading,
-.total_assets_box .small_heading,
-.balance_box .small_note{
-    color:#d6e9dc;
-}
-
-.balance_box h2,
-.total_assets_box h2{
-    margin:20px 0 10px;
-    font-size:35px;
-}
-
-.balance_box p,
-.total_assets_box p{
-    margin:10px 0;
-    font-size:15px;
-}
-
-.small_note{
-    font-size:10px;
-}
-
-.assets_note{
-    margin:15px 0;
-    padding:15px 20px;
-    color:#20583f;
-    background-color:#edf5ef;
-    border-radius:10px;
-}
-
-.add_buttons{
-    display:flex;
-    flex-wrap:wrap;
-    gap:15px;
-    margin:20px 0 30px;
-}
-
-.add_button{
-    padding:15px 20px;
-    color:#20583f;
-    background-color:#ffffff;
-    border:1px solid #d8e3da;
-    border-radius:10px;
-    font-size:15px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.add_button:hover{
-    background-color:#edf5ef;
-}
-
-.section_title{
+.month_heading{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    margin:15px 0;
+    gap:10px;
+    margin:25px 0 15px;
 }
 
-.section_title h2,
-.activity h2,
-.assets_heading h2{
+.month_heading h2{
     margin:0;
     font-size:20px;
 }
 
-.section_title span{
+.month_heading span{
     color:#7b867f;
     font-size:15px;
 }
@@ -263,6 +190,7 @@ body{
 }
 
 .month_box{
+    min-width:0;
     padding:20px 25px;
     border:1px solid #e3e9e4;
     border-radius:15px;
@@ -279,46 +207,124 @@ body{
 }
 
 .month_box strong{
-    margin:10px;
+    margin:10px 0;
+    font-size:20px;
 }
 
 .month_box small{
     color:#87928a;
+    font-size:15px;
 }
 
-.activity{
-    margin-top:30px;
+.month_box:first-child strong{
+    color:#20583f;
 }
 
-.empty_message{
+.transactions_heading{
+    margin:35px 0 15px;
+}
+
+.transactions_heading h2{
+    margin:0;
+    font-size:20px;
+}
+
+.filters{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.filters select,
+.filters input{
+    min-width:0;
+    height:50px;
+    padding:0 15px;
+    color:#59665e;
+    background-color:#ffffff;
+    border:1px solid #dfe6e0;
+    border-radius:10px;
+    font:inherit;
+    font-size:15px;
+}
+
+.filters select{
+    width:225px;
+}
+
+.filters input{
+    width:260px;
+}
+
+.filters input::placeholder{
+    color:#87928a;
+}
+
+.transaction_list{
+    min-width:0;
+}
+
+.transaction_list_titles{
+    display:grid;
+    grid-template-columns:2fr 1.2fr 0.8fr 1fr 1.2fr;
+    align-items:center;
+    min-height:60px;
+    padding:0 25px;
+    color:#77827a;
+    background-color:#f8faf8;
+    border-radius:10px;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+.empty_transactions{
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    min-height:230px;
+    min-height:320px;
     margin-top:15px;
     padding:30px;
     text-align:center;
-    background-color:#fafcfb;
-    border:1px solid #e8eeea;
+    border:1px solid #e3e9e4;
     border-radius:15px;
 }
 
-.plus_circle{
-    width:50px;
-    height:50px;
+.history_icon{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:60px;
+    height:60px;
     margin-bottom:15px;
+    color:#2f7655;
+    background-color:#edf5ef;
     border-radius:50%;
     font-size:25px;
 }
 
-.empty_message p{
+.empty_transactions strong{
+    font-size:20px;
+}
+
+.empty_transactions p{
     margin:10px 0 0;
     color:#7b867f;
     font-size:15px;
 }
 
-@media(max-width:800px){
+.history_note{
+    margin-top:30px;
+    padding:20px 30px;
+    color:#20583f;
+    background-color:#edf5ef;
+    border-radius:10px;
+    font-size:15px;
+    line-height:1.5;
+}
+
+@media (max-width:800px){
     body{
         padding:10px;
     }
@@ -346,29 +352,47 @@ body{
         display:none;
     }
 
+    .main{
+        padding:20px;
+    }
+
     .month_boxes{
         grid-template-columns:1fr;
     }
 
-    .main{
-        padding:20px;
+    .transaction_list{
+        overflow-x:auto;
+    }
+
+    .transaction_list_titles{
+        min-width:700px;
     }
 }
 
-@media(max-width:500px){
+@media (max-width:500px){
     .main{
         padding:15px;
     }
 
-    .balance_box{
-        padding:25px;
+    .user_name span{
+        display:none;
     }
 
-    .balance_box h2{
-        font-size:30px;
+    .month_box{
+        padding:20px;
     }
 
-    .section_title{
-        gap:10px;
+    .filters select,
+    .filters input{
+        width:100%;
+    }
+
+    .transaction_list_titles{
+        padding:0 15px;
+    }
+
+    .empty_transactions{
+        min-height:280px;
+        padding:20px;
     }
 }

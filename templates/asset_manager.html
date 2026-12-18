@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your assets</title>
+    <link rel="stylesheet" href="/static/asset_manager.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <div class="sidebar_title">NAVIGATION</div>
+
+            <nav class="nav_links">
+                <a class="nav_link" href="/dashboard">
+                    <div class="nav_icon">▦</div>
+                    Dashboard
+                </a>
+
+                <a class="nav_link_active" href="/asset_manager">
+                    <div class="nav_icon">◇</div>
+                    Assets
+                </a>
+
+                <a class="nav_link" href="/history">
+                    <div class="nav_icon">↻</div>
+                    History
+                </a>
+            </nav>
+
+            <div class="account">
+                <div class="account_circle">FT</div>
+
+                <div>
+                    <strong>My account</strong>
+                    <p>Personal finance</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="top_bar">
+                <div class="logo">
+                    <div class="logo_box">FT</div>
+                    <strong>Finance Tracker</strong>
+                </div>
+
+                <div class="user_name">
+                    <span>My account</span>
+                    <div class="user_circle">👤</div>
+                </div>
+            </div>
+
+            <div class="page_heading">
+                <h1>Your assets</h1>
+                <p>View and manage the valuable things you own.</p>
+            </div>
+
+            <div class="total_assets_box">
+                <div class="small_heading">TOTAL ASSET VALUE</div>
+                <h2>No assets added yet</h2>
+                <p>Your total asset value will show here after you add an asset.</p>
+            </div>
+
+            <div class="assets_heading">
+                <h2>Your asset list</h2>
+                <a class="add_asset_button" href="/add_asset">+ Add asset</a>
+            </div>
+
+            <div class="asset_list">
+                <div class="asset_list_titles">
+                    <strong>ASSET NAME</strong>
+                    <strong>TYPE</strong>
+                    <strong>ESTIMATED VALUE</strong>
+                    <strong>ACTIONS</strong>
+                </div>
+
+                <div class="empty_assets">
+                    <div class="asset_icon">◇</div>
+                    <strong>No assets added yet</strong>
+                    <p>Add an asset to see it listed here.</p>
+                    <a class="first_asset_button" href="/add_asset">+ Add your first asset</a>
+                </div>
+            </div>
+
+            <div class="assets_note">
+                Asset values are estimates and are included in your total current value on the dashboard.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
