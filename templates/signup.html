@@ -12,6 +12,9 @@
             Create your Account
         </h1>
         <p>A clearer picture of your money starts here</p>
+        {% if error %}
+            <div class="signup_error">{{ error }}</div>
+        {% endif %}
         <form action="/signup" method="POST">
             <div class="signup_text">
                 <div class="inputs">
