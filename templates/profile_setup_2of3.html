@@ -8,62 +8,83 @@
     </head>
     <body>
         <h1>
-            <img src="static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo"><br>
+            <img src="/static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo"><br>
         </h1>
-            <p>PROFILE SETUP 2 OF 3</p>
-        <h1>
-            Add your assets
-        </h1>
+        <p>PROFILE SETUP 2 OF 3</p>
+        <h1>Add your assets</h1>
         <p>List things you own and their estimated current value.</p>
-        <div class="border_2">
-            <div class="asset_name_type_row">
-                <div class="asset_field">
-                    <label for="asset_name">Asset name</label>
-                    <input 
-                        id="asset_name" 
-                        name="asset_name"
-                        type="text" 
-                        placeholder="e.g. Family home" 
-                        required
+        {% if error %}
+            <p class="setup_error">{{ error }}</p>
+        {% endif %}
+        {% if saved_assets %}
+            <div class="saved_assets">
+                <h2>Assets added so far</h2>
+                {% for asset in saved_assets %}
+                    <p>
+                        {{ asset[0] }} — {{ asset[1] }}
+                        — {{ currency }} {{ "%.2f"|format(asset[2]) }}
+                    </p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        <form action="/profile_setup_2of3" method="POST">
+            <div class="border_2">
+                <div class="asset_name_type_row">
+                    <div class="asset_field">
+                        <label for="asset_name">Asset name</label>
+                        <input
+                            id="asset_name"
+                            name="asset_name"
+                            type="text"
+                            placeholder="e.g. Family home"
+                            {% if not saved_assets %}required{% endif %}
+                        >
+                    </div>
+                    <div class="asset_field">
+                        <label for="asset_type">Asset type</label>
+                        <select id="asset_type" name="asset_type"
+                            {% if not saved_assets %}required{% endif %}
+                        >
+                            <option value="" selected disabled>Choose asset type</option>
+                            <option value="property">Property</option>
+                            <option value="vehicle">Vehicle</option>
+                            <option value="investments">Investments</option>
+                            <option value="valuables">Valuables</option>
+                            <option value="business">Business</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="asset_field value_field">
+                    <label for="current_value">Estimated current value</label>
+                    <input
+                        id="current_value"
+                        name="current_value"
+                        type="number"
+                        min="0"
+                        step="any"
+                        placeholder="Enter amount"
+                        {% if not saved_assets %}required{% endif %}
                     >
                 </div>
-                <div class="asset_field">
-                    <label for="asset_type">Asset type</label>
-                    <select id="asset_type" name="asset_type" required>
-                        <option value="" selected disabled>Choose asset type</option>
-                        <option value="property">Property</option>
-                        <option value="vehicle">Vehicle</option>
-                        <option value="investments">Investments</option>
-                        <option value="valuables">Valuables</option>
-                        <option value="business">Business</option>
-                        <option value="other">Other</option>
-                    </select>
+                <div class="currency_alert">
+                    <p>Currency: {{ currency }}, selected on the previous step.</p>
+                    <p>Examples include property, vehicles, investments, and valuables.</p>
+                    <button class="add_another" type="submit" name="action" value="add_asset">
+                        <b>+ Add another asset</b>
+                    </button>
                 </div>
             </div>
-            <div class="asset_field value_field">
-                <label for="current_value">Estimated current value</label>
-                <input 
-                    id="current_value" 
-                    name="current_value"
-                    type="number" 
-                    min="0" 
-                    step="any"
-                    placeholder="Enter amount" 
-                    required>
+            <p>Cash savings are entered on the next step.</p>
+            <div class="setup-actions">
+                <button class="skip" type="submit" name="action" value="skip" formnovalidate>
+                    <b>Skip for now</b>
+                </button>
+                <button class="continue" type="submit" name="action" value="continue">
+                    Continue
+                </button>
             </div>
-            <div class="currency_alert">
-                <div class="currency">
-                    <p>Curreny: the one you selected on the previous step.</p>
-                </div>
-                <p>Examples: property, vehicle, investments or other valuable items</p>
-                <button><b>+ Add another asset</b></button><br>
-            </div>
-        </div>
-        <p>Cash savings are entered on the next step.</p><br>
-        <div class="setup-actions">
-            <a class="skip" href=""><b>Skip for now</b></a>
-            <a class="continue" href="/profile_setup_3of3">Continue</a>
-        </div>
-        <p>You can update your assets later</p>
+        </form>
+        <p>You can update your assets later.</p>
     </body>
 </html>

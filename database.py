@@ -4,19 +4,13 @@ connection=sqlite3.connect("finance.db")
 cursor=connection.cursor()
 
 cursor.execute("""
-CREATE TABLE IF NOT EXISTS users(
+CREATE TABLE IF NOT EXISTS assets(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    email TEXT UNIQUE NOT NULL,
-    password_hash TEXT NOT NULL,
-    mobile TEXT,
-    work_type TEXT,
-    currency TEXT,
-    monthly_income REAL,
-    email_verified INTEGER NOT NULL DEFAULT 0,
-    verification_code_hash TEXT,
-    verification_expires TEXT,
-    verification_attempts INTEGER NOT NULL DEFAULT 0,
-    verification_sent_at INTEGER
+    user_id INTEGER NOT NULL,
+    asset_name TEXT NOT NULL,
+    asset_type TEXT NOT NULL,
+    current_value REAL NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 )
 """)
 

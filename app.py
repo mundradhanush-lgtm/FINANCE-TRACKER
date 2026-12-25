@@ -345,9 +345,135 @@ def profile_setup_1of3():
         return redirect(url_for("profile_setup_2of3"))
 
     return render_template("profile_setup_1of3.html")
-@app.route("/profile_setup_2of3")
+    
+@app.route("/profile_setup_2of3", methods=["GET", "POST"])
 def profile_setup_2of3():
-    return render_template("profile_setup_2of3.html")
+    user_id=session.get("user_id")
+
+    if(not user_id):
+        return redirect(url_for("login"))
+
+    connection=sqlite3.connect(database_path)
+    cursor=connection.cursor()
+
+    try:
+        cursor.execute(
+            "SELECT currency FROM users WHERE id=?",
+            (user_id,)
+        )
+        user=cursor.fetchone()
+
+        if(not user):
+            return redirect(url_for("login"))
+
+        currency=user[0] or "INR"
+
+        if(request.method=="POST"):
+            action=request.form.get("action", "")
+            
+            if(action=="skip"):
+                return redirect(url_for("profile_setup_3of3"))
+
+            asset_name=request.form.get("asset_name", "").strip()
+            asset_type=request.form.get("asset_type", "").strip()
+            current_value=request.form.get("current_value", "").strip()
+
+            cursor.execute(
+                """
+                SELECT asset_name, asset_type, current_value
+                FROM assets
+                WHERE user_id=?
+                ORDER BY id
+                """,
+                (user_id,)
+            )
+            saved_assets=cursor.fetchall()
+
+            fields_empty=not asset_name and not asset_type and not current_value
+
+            if(action=="continue" and fields_empty and saved_assets):
+                return redirect(url_for("profile_setup_3of3"))
+
+            allowed_asset_types=[
+                "property",
+                "vehicle",
+                "investments",
+                "valuables",
+                "business",
+                "other"
+            ]
+
+            if(not asset_name):
+                error="Please enter an asset name."
+            elif(asset_type not in allowed_asset_types):
+                error="Please choose an asset type."
+            elif(not current_value):
+                error="Please enter the estimated value."
+            else:
+                try:
+                    current_value=float(current_value)
+                except ValueError:
+                    error="Please enter a valid estimated value."
+                else:
+                    if(current_value<0):
+                        error="The estimated value cannot be below zero."
+                    else:
+                        cursor.execute(
+                            """
+                            INSERT INTO assets(
+                                user_id,
+                                asset_name,
+                                asset_type,
+                                current_value
+                            )
+                            VALUES(?, ?, ?, ?)
+                            """,
+                            (user_id, asset_name, asset_type, current_value)
+                        )
+                        connection.commit()
+
+                        if(action=="add_asset"):
+                            return redirect(url_for("profile_setup_2of3"))
+
+                        return redirect(url_for("profile_setup_3of3"))
+
+            cursor.execute(
+                """
+                SELECT asset_name, asset_type, current_value
+                FROM assets
+                WHERE user_id=?
+                ORDER BY id
+                """,
+                (user_id,)
+            )
+            saved_assets=cursor.fetchall()
+
+            return render_template(
+                "profile_setup_2of3.html",
+                currency=currency,
+                saved_assets=saved_assets,
+                error=error
+            )
+
+        cursor.execute(
+            """
+            SELECT asset_name, asset_type, current_value
+            FROM assets
+            WHERE user_id=?
+            ORDER BY id
+            """,
+            (user_id,)
+        )
+        saved_assets=cursor.fetchall()
+
+        return render_template(
+            "profile_setup_2of3.html",
+            currency=currency,
+            saved_assets=saved_assets
+        )
+
+    finally:
+        connection.close()
 
 @app.route("/profile_setup_3of3")
 def profile_setup_3of3():
