@@ -345,7 +345,7 @@ def profile_setup_1of3():
         return redirect(url_for("profile_setup_2of3"))
 
     return render_template("profile_setup_1of3.html")
-    
+
 @app.route("/profile_setup_2of3", methods=["GET", "POST"])
 def profile_setup_2of3():
     user_id=session.get("user_id")
@@ -475,9 +475,66 @@ def profile_setup_2of3():
     finally:
         connection.close()
 
-@app.route("/profile_setup_3of3")
+@app.route("/profile_setup_3of3", methods=["GET", "POST"])
 def profile_setup_3of3():
-    return render_template("profile_setup_3of3.html")
+    user_id=session.get("user_id")
+
+    if(not user_id):
+        return redirect(url_for("login"))
+
+    connection=sqlite3.connect(database_path)
+    cursor=connection.cursor()
+
+    try:
+        cursor.execute(
+            "SELECT currency FROM users WHERE id=?",
+            (user_id,)
+        )
+        user=cursor.fetchone()
+
+        if(not user):
+            return redirect(url_for("login"))
+
+        currency=user[0] or "INR"
+
+        if(request.method=="POST"):
+            amount=request.form.get("amount", "").strip()
+
+            try:
+                starting_balance=float(amount)
+            except ValueError:
+                return render_template(
+                    "profile_setup_3of3.html",
+                    currency=currency,
+                    error="Please enter a valid starting savings amount."
+                )
+
+            if(starting_balance<0):
+                return render_template(
+                    "profile_setup_3of3.html",
+                    currency=currency,
+                    error="Starting savings cannot be below zero."
+                )
+
+            cursor.execute(
+                """
+                UPDATE users
+                SET starting_balance=?
+                WHERE id=?
+                """,
+                (starting_balance, user_id)
+            )
+            connection.commit()
+
+            return redirect(url_for("dashboard"))
+
+        return render_template(
+            "profile_setup_3of3.html",
+            currency=currency
+        )
+
+    finally:
+        connection.close()
 
 @app.route("/dashboard")
 def dashboard():

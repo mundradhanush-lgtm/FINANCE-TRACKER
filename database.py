@@ -44,5 +44,8 @@ if("currency" not in columns):
 if("monthly_income" not in columns):
     cursor.execute("ALTER TABLE users ADD COLUMN monthly_income REAL")
 
+if("starting_balance" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN starting_balance REAL")
+
 connection.commit()
 connection.close()

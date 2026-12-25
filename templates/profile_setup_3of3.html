@@ -11,35 +11,41 @@
             <img src="/static/Finance_tracker_logo.jpg" alt="Finance Tracker Logo">
         </h1>
         <p>PROFILE SETUP 3 OF 3</p>
-        <h1>
-            Set your starting savings
-        </h1>
-        <p>Enter your current savings across cash and bank accounts</p>
-        <div class="left">
-            <label for="amount">Starting savings amount</label>
-            <input
-                id="amount"
-                name="amount"
-                type="number"
-                min="0"
-                step="any"
-                placeholder="Enter amount"
-                required
-            >
-            <div class="two_para">
-                <p>Include your bank account balances and any cash savings. Enter 0 if you have none.<br>
-                The currency would be the one you selected in the previous pages.</p>
+        <h1>Set your starting savings</h1>
+        <p>Enter your current savings across cash and bank accounts.</p>
+        {% if error %}
+            <p class="setup_error">{{ error }}</p>
+        {% endif %}
+        <form action="/profile_setup_3of3" method="POST">
+            <div class="left">
+                <label for="amount">Starting savings amount</label>
+                <input
+                    id="amount"
+                    name="amount"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="Enter amount"
+                    required
+                >
+                <div class="two_para">
+                    <p>
+                        Include your bank account balances and any cash savings.
+                        Enter 0 if you have none.
+                    </p>
+                    <p>The currency you selected is {{ currency }}.</p>
+                </div>
+                <div class="fix_opening_balance">
+                    <strong>This becomes your fixed opening balance</strong>
+                    <p>Your dashboard balance will update as you record income and spending.</p>
+                </div>
+                <p>Keep assets such as property and vehicles in the previous step.</p>
             </div>
-            <div class="fix_opening_balance">
-                <strong>This becomes your fixed opening balance</strong>
-                <p>Your dashoard balance will update as you record income and spending.</p>
+            <div class="setup">
+                <a class="back" href="/profile_setup_2of3"><b>Back to assets</b></a>
+                <button class="complete" type="submit">Complete setup</button>
             </div>
-            <p>Keep assets such as property and vehicles in the previous step.</p>
-        </div>
-        <div class="setup">
-            <a class="back" href="/profile_setup_2of3"><b>Back to assets</b></a>
-            <a class="complete" href="/dashboard">Complete setup</a><br>
-        </div>
-        <p>The starting amount is locked after you finish setup</p>
+        </form>
+        <p>The starting amount is locked after you finish setup.</p>
     </body>
 </html>
