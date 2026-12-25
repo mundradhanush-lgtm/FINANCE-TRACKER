@@ -9,9 +9,14 @@ CREATE TABLE IF NOT EXISTS users(
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
     mobile TEXT,
+    work_type TEXT,
+    currency TEXT,
+    monthly_income REAL,
     email_verified INTEGER NOT NULL DEFAULT 0,
     verification_code_hash TEXT,
-    verification_expires TEXT
+    verification_expires TEXT,
+    verification_attempts INTEGER NOT NULL DEFAULT 0,
+    verification_sent_at INTEGER
 )
 """)
 
@@ -29,6 +34,21 @@ if("verification_code_hash" not in columns):
 
 if("verification_expires" not in columns):
     cursor.execute("ALTER TABLE users ADD COLUMN verification_expires TEXT")
+
+if("verification_attempts" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN verification_attempts INTEGER NOT NULL DEFAULT 0")
+
+if("verification_sent_at" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN verification_sent_at INTEGER")
+
+if("work_type" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN work_type TEXT")
+
+if("currency" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN currency TEXT")
+
+if("monthly_income" not in columns):
+    cursor.execute("ALTER TABLE users ADD COLUMN monthly_income REAL")
 
 connection.commit()
 connection.close()
