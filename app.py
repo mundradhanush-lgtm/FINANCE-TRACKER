@@ -538,19 +538,121 @@ def profile_setup_3of3():
 
 @app.route("/dashboard")
 def dashboard():
-    return render_template("dashboard.html")
+    user_id=session.get("user_id")
 
-@app.route("/assets")
-def assets():
-    return render_template("assets.html")
+    if(not user_id):
+        return redirect(url_for("login"))
+
+    connection=sqlite3.connect(database_path)
+    cursor=connection.cursor()
+
+    try:
+        cursor.execute(
+            """
+            SELECT currency, starting_balance
+            FROM users
+            WHERE id=?
+            """,
+            (user_id,)
+        )
+        user=cursor.fetchone()
+
+        if(not user):
+            return redirect(url_for("login"))
+
+        currency=user[0] or "INR"
+        starting_balance=user[1] or 0
+
+        cursor.execute(
+            """
+            SELECT COALESCE(SUM(current_value), 0)
+            FROM assets
+            WHERE user_id=?
+            """,
+            (user_id,)
+        )
+        asset_total=cursor.fetchone()[0]
+
+        total_current_value=starting_balance+asset_total
+
+        return render_template(
+            "dashboard.html",
+            currency=currency,
+            starting_balance=starting_balance,
+            asset_total=asset_total,
+            total_current_value=total_current_value
+        )
+
+    finally:
+        connection.close()
 
 @app.route("/history")
 def history():
     return render_template("history.html")
 
-@app.route("/asset_manager")
+@app.route("/asset_manager", methods=["GET", "POST"])
 def asset_manager():
-    return render_template("asset_manager.html")
+    user_id=session.get("user_id")
+
+    if(not user_id):
+        return redirect(url_for("login"))
+
+    connection=sqlite3.connect(database_path)
+    cursor=connection.cursor()
+
+    try:
+        if(request.method=="POST"):
+            asset_id=request.form.get("asset_id", "")
+
+            cursor.execute(
+                "DELETE FROM assets WHERE id=? AND user_id=?",
+                (asset_id, user_id)
+            )
+            connection.commit()
+
+            return redirect(url_for("asset_manager"))
+
+        cursor.execute(
+            "SELECT currency FROM users WHERE id=?",
+            (user_id,)
+        )
+        user=cursor.fetchone()
+
+        if(not user):
+            return redirect(url_for("login"))
+
+        currency=user[0] or "INR"
+
+        cursor.execute(
+            """
+            SELECT id, asset_name, asset_type, current_value
+            FROM assets
+            WHERE user_id=?
+            ORDER BY id
+            """,
+            (user_id,)
+        )
+        saved_assets=cursor.fetchall()
+
+        cursor.execute(
+            """
+            SELECT COALESCE(SUM(current_value), 0)
+            FROM assets
+            WHERE user_id=?
+            """,
+            (user_id,)
+        )
+        asset_total=cursor.fetchone()[0]
+
+        return render_template(
+            "asset_manager.html",
+            saved_assets=saved_assets,
+            asset_total=asset_total,
+            currency=currency
+        )
+
+    finally:
+        connection.close()
 
 @app.route("/add_asset")
 def add_asset():
