@@ -95,7 +95,8 @@ body{
     font-weight:bold;
 }
 
-.account_circle{
+.account_circle,
+.user_circle{
     width:40px;
     height:40px;
     border-radius:50%;
@@ -142,13 +143,6 @@ body{
     font-size:15px;
 }
 
-.user_circle{
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    font-size:20px;
-}
-
 .page_heading{
     margin:30px 0 25px;
 }
@@ -169,18 +163,36 @@ body{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:10px;
+    gap:15px;
     margin:25px 0 15px;
 }
 
-.month_heading h2{
+.month_heading h2,
+.transactions_heading h2{
     margin:0;
     font-size:20px;
 }
 
-.month_heading span{
-    color:#7b867f;
-    font-size:15px;
+.month_heading form{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.month_heading input,
+.month_heading button{
+    min-height:42px;
+    padding:8px 12px;
+    border:1px solid #dfe6e0;
+    border-radius:8px;
+    font:inherit;
+}
+
+.month_heading button{
+    color:#ffffff;
+    background-color:#20583f;
+    border:0;
+    cursor:pointer;
 }
 
 .month_boxes{
@@ -213,64 +225,78 @@ body{
 
 .month_box small{
     color:#87928a;
-    font-size:15px;
+    font-size:13px;
 }
 
-.month_box:first-child strong{
-    color:#20583f;
+.all_time_boxes{
+    margin-top:15px;
 }
 
 .transactions_heading{
     margin:35px 0 15px;
 }
 
-.transactions_heading h2{
-    margin:0;
-    font-size:20px;
-}
-
 .filters{
     display:flex;
     flex-wrap:wrap;
-    gap:15px;
+    align-items:center;
+    gap:12px;
     margin-bottom:20px;
 }
 
 .filters select,
 .filters input{
     min-width:0;
-    height:50px;
-    padding:0 15px;
+    height:45px;
+    padding:0 13px;
     color:#59665e;
     background-color:#ffffff;
     border:1px solid #dfe6e0;
-    border-radius:10px;
+    border-radius:9px;
     font:inherit;
-    font-size:15px;
+    font-size:14px;
 }
 
 .filters select{
-    width:225px;
+    width:190px;
 }
 
 .filters input{
-    width:260px;
+    width:240px;
 }
 
-.filters input::placeholder{
-    color:#87928a;
+.filters button{
+    height:45px;
+    padding:0 18px;
+    color:#ffffff;
+    background-color:#20583f;
+    border:0;
+    border-radius:9px;
+    font:inherit;
+    cursor:pointer;
+}
+
+.filters a{
+    color:#20583f;
+    font-size:14px;
+    text-decoration:none;
 }
 
 .transaction_list{
     min-width:0;
 }
 
-.transaction_list_titles{
+.transaction_list_titles,
+.transaction_row{
     display:grid;
     grid-template-columns:2fr 1.2fr 0.8fr 1fr 1.2fr;
     align-items:center;
-    min-height:60px;
-    padding:0 25px;
+    gap:10px;
+    padding:15px 20px;
+}
+
+.transaction_list_titles{
+    min-height:55px;
     color:#77827a;
     background-color:#f8faf8;
     border-radius:10px;
@@ -278,12 +304,31 @@ body{
     letter-spacing:1px;
 }
 
+.transaction_row{
+    min-height:65px;
+    border-bottom:1px solid #e7ece8;
+    color:#59665e;
+    font-size:14px;
+}
+
+.transaction_row strong{
+    color:#25332b;
+}
+
+.income_amount{
+    color:#20583f !important;
+}
+
+.expense_amount{
+    color:#a94b42 !important;
+}
+
 .empty_transactions{
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    min-height:320px;
+    min-height:250px;
     margin-top:15px;
     padding:30px;
     text-align:center;
@@ -315,16 +360,16 @@ body{
 }
 
 .history_note{
-    margin-top:30px;
-    padding:20px 30px;
+    margin-top:25px;
+    padding:18px 20px;
     color:#20583f;
     background-color:#edf5ef;
     border-radius:10px;
-    font-size:15px;
+    font-size:14px;
     line-height:1.5;
 }
 
-@media (max-width:800px){
+@media(max-width:800px){
     body{
         padding:10px;
     }
@@ -364,12 +409,13 @@ body{
         overflow-x:auto;
     }
 
-    .transaction_list_titles{
+    .transaction_list_titles,
+    .transaction_row{
         min-width:700px;
     }
 }
 
-@media (max-width:500px){
+@media(max-width:500px){
     .main{
         padding:15px;
     }
@@ -378,8 +424,18 @@ body{
         display:none;
     }
 
-    .month_box{
-        padding:20px;
+    .month_heading{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .month_heading form{
+        width:100%;
+    }
+
+    .month_heading input{
+        flex:1;
+        min-width:0;
     }
 
     .filters select,
@@ -387,12 +443,9 @@ body{
         width:100%;
     }
 
-    .transaction_list_titles{
-        padding:0 15px;
-    }
-
-    .empty_transactions{
-        min-height:280px;
-        padding:20px;
+    .transaction_list_titles,
+    .transaction_row{
+        padding-right:15px;
+        padding-left:15px;
     }
 }

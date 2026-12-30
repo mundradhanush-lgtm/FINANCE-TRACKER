@@ -104,18 +104,23 @@ hr{
     margin-top:30px;
 }
 
-.resend button {
-    background: none;
-    border: none;
-    padding: 0;
-    color: #2F7655;
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
+.resend_form{
+    margin:15px 0;
 }
 
-.resend button:hover {
-    color: #20583F;
+.resend_button{
+    padding:8px 18px;
+    color:#2F7655;
+    background-color:#edf5ef;
+    border:1px solid #d8e3da;
+    border-radius:8px;
+    font-family:Arial, sans-serif;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.resend_button:hover{
+    background-color:#e1eee5;
 }
 
 form{

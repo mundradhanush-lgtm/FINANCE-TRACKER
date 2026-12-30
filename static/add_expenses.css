@@ -5,35 +5,34 @@
 body{
     margin:0;
     padding:20px;
-    background-color:#f4f7f5;
+    background-color:#f5f7f5;
     color:#25332b;
     font-family:Arial, sans-serif;
 }
 
 .dashboard{
     display:grid;
-    grid-template-columns:210px minmax(0, 1fr);
-    min-height:calc(100vh - 40px);
-    overflow:hidden;
+    grid-template-columns:250px minmax(0, 1fr);
+    min-height:95vh;
     background-color:#ffffff;
-    border:1px solid #e2e9e4;
+    border:1px solid #e7ece8;
     border-radius:20px;
+    overflow:hidden;
 }
 
 .sidebar{
     display:flex;
     flex-direction:column;
     padding:40px 20px 20px;
-    background-color:#fbfcfb;
-    border-right:1px solid #e4eae6;
+    border-right:1px solid #e7ece8;
 }
 
 .sidebar_title{
-    margin:20px 10px;
-    color:#87928a;
-    font-size:13px;
+    margin:20px 15px;
+    color:#88938c;
+    font-size:10px;
     font-weight:bold;
-    letter-spacing:2px;
+    letter-spacing:1px;
 }
 
 .nav_links{
@@ -46,7 +45,7 @@ body{
 .nav_link_active{
     display:flex;
     align-items:center;
-    gap:12px;
+    gap:10px;
     min-height:50px;
     padding:15px;
     border-radius:10px;
@@ -61,11 +60,7 @@ body{
 }
 
 .nav_icon{
-    display:flex;
-    align-items:center;
-    justify-content:center;
     width:20px;
-    flex-shrink:0;
     font-size:20px;
 }
 
@@ -75,7 +70,7 @@ body{
     gap:10px;
     margin-top:auto;
     padding:10px;
-    color:#25332b;
+    color:#20583f;
 }
 
 .account_circle,
@@ -90,7 +85,8 @@ body{
     font-weight:bold;
 }
 
-.account_circle{
+.account_circle,
+.user_circle{
     width:40px;
     height:40px;
     border-radius:50%;
@@ -104,7 +100,7 @@ body{
 
 .main{
     min-width:0;
-    padding:20px 25px 30px;
+    padding:20px 35px 30px;
 }
 
 .top_bar{
@@ -113,13 +109,17 @@ body{
     justify-content:space-between;
     min-height:70px;
     padding-bottom:20px;
-    border-bottom:1px solid #e4eae6;
+    border-bottom:1px solid #e7ece8;
 }
 
-.logo{
+.logo,
+.user_name{
     display:flex;
     align-items:center;
     gap:10px;
+}
+
+.logo{
     color:#20583f;
     font-size:19px;
 }
@@ -131,18 +131,7 @@ body{
 }
 
 .user_name{
-    display:flex;
-    align-items:center;
-    gap:10px;
     color:#657169;
-    font-size:15px;
-}
-
-.user_circle{
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    font-size:20px;
 }
 
 .page_heading{
@@ -158,12 +147,11 @@ body{
 .page_heading p{
     margin:10px 0 0;
     color:#7b867f;
-    font-size:15px;
 }
 
 .transaction_form_box{
-    max-width:880px;
-    padding:25px 30px;
+    max-width:750px;
+    padding:30px;
     background-color:#ffffff;
     border:1px solid #e3e9e4;
     border-radius:15px;
@@ -171,97 +159,72 @@ body{
 
 .transaction_form_box h2{
     margin:0 0 25px;
-    font-size:20px;
+    font-size:22px;
 }
 
 .form_group{
     display:flex;
     flex-direction:column;
-    gap:10px;
+    gap:9px;
     margin-bottom:20px;
 }
 
 .form_group label{
-    color:#46564c;
-    font-size:14px;
+    color:#435148;
     font-weight:bold;
 }
 
 .form_group input,
-.category_box select{
+.form_group select{
     width:100%;
-    min-height:46px;
-    padding:12px 14px;
+    min-height:48px;
+    padding:12px 15px;
     color:#25332b;
     background-color:#ffffff;
-    border:1px solid #dfe6e0;
-    border-radius:8px;
+    border:1px solid #d8e3da;
+    border-radius:9px;
     font-family:Arial, sans-serif;
     font-size:15px;
 }
 
-.form_group input::placeholder{
-    color:#9aa39d;
-}
-
-.category_box{
-    position:relative;
-}
-
-.category_box select{
-    padding-right:42px;
-    appearance:none;
-    color:#9aa39d;
-    cursor:pointer;
-}
-
-.category_box select:valid{
-    color:#25332b;
-}
-
-.category_arrow{
-    position:absolute;
-    top:50%;
-    right:16px;
-    color:#59665e;
-    font-size:20px;
-    pointer-events:none;
-    transform:translateY(-50%);
-}
-
-.form_row{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:20px;
+.form_group input:focus,
+.form_group select:focus{
+    outline:2px solid #2f7655;
 }
 
 .form_buttons{
     display:flex;
     align-items:center;
-    gap:20px;
+    gap:15px;
     margin-top:25px;
 }
 
-.form_buttons button{
-    min-height:46px;
-    padding:0 20px;
+.save_button{
+    padding:14px 20px;
     color:#ffffff;
     background-color:#20583f;
     border:0;
     border-radius:9px;
-    font-size:14px;
+    font-family:Arial, sans-serif;
+    font-size:15px;
     font-weight:bold;
     cursor:pointer;
 }
 
-.form_buttons button:hover{
+.save_button:hover{
     background-color:#174630;
 }
 
-.form_buttons a{
-    color:#59665e;
-    font-size:14px;
+.cancel_button{
+    padding:14px 20px;
+    color:#20583f;
     text-decoration:none;
+}
+
+.form_error{
+    max-width:750px;
+    color:#a94b42;
+    font-weight:bold;
 }
 
 @media(max-width:800px){
@@ -276,7 +239,7 @@ body{
     .sidebar{
         padding:15px;
         border-right:0;
-        border-bottom:1px solid #e4eae6;
+        border-bottom:1px solid #e7ece8;
     }
 
     .sidebar_title{
@@ -295,15 +258,15 @@ body{
     .main{
         padding:20px;
     }
-
-    .transaction_form_box{
-        max-width:none;
-    }
 }
 
 @media(max-width:500px){
     .main{
         padding:15px;
+    }
+
+    .top_bar{
+        gap:10px;
     }
 
     .user_name span{
@@ -314,8 +277,24 @@ body{
         padding:20px;
     }
 
-    .form_row{
-        grid-template-columns:1fr;
-        gap:0;
+    .form_buttons{
+        flex-direction:column;
+        align-items:stretch;
     }
+
+    .save_button,
+    .cancel_button{
+        text-align:center;
+    }
+}
+
+.form_group select{
+    appearance:none;
+    -webkit-appearance:none;
+    height:48px;
+    padding:12px 45px 12px 15px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2359665e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 15px center;
+    background-size:16px;
 }

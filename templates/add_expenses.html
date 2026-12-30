@@ -45,47 +45,60 @@
             </div>
             <div class="page_heading">
                 <h1>Add expense</h1>
-                <p>Record what you spent and keep your monthly totals current.</p>
+                <p>Record money you spent.</p>
             </div>
+            {% if error %}
+                <p class="form_error">{{ error }}</p>
+            {% endif %}
             <div class="transaction_form_box">
                 <h2>Expense details</h2>
                 <form action="/add_expenses" method="POST">
                     <div class="form_group">
-                        <label for="expense_amount">Amount</label>
-                        <input id="expense_amount" name="amount" type="number" min="0" step="0.01" placeholder="Enter amount" required>
+                        <label for="description">What was the expense for?</label>
+                        <input
+                            id="description"
+                            name="description"
+                            type="text"
+                            placeholder="For example, groceries"
+                            value="{{ form_values.get('description', '') }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
-                        <label for="expense_category">Expense type</label>
-                        <div class="category_box">
-                            <select id="expense_category" name="category" required>
-                                <option value="" selected disabled>Choose an expense type</option>
-                                <option value="groceries">Groceries</option>
-                                <option value="transport">Transport</option>
-                                <option value="housing">Housing</option>
-                                <option value="food">Food</option>
-                                <option value="entertainment">Entertainment</option>
-                                <option value="other">Other</option>
-                            </select>
-                            <div class="category_arrow">⌄</div>
-                        </div>
+                        <label for="category">Expense category</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled {% if not form_values.get('category') %}selected{% endif %}>Choose a category</option>
+                            {% for category in categories %}
+                                <option value="{{ category }}" {% if form_values.get('category') == category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                     <div class="form_group">
-                        <label for="expense_description">Description</label>
-                        <input id="expense_description" name="description" type="text" placeholder="What was this expense for?">
+                        <label for="amount">Amount ({{ currency }})</label>
+                        <input
+                            id="amount"
+                            name="amount"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            value="{{ form_values.get('amount', '') }}"
+                            required
+                        >
                     </div>
-                    <div class="form_row">
-                        <div class="form_group">
-                            <label for="expense_date">Date</label>
-                            <input id="expense_date" name="date" type="date" required>
-                        </div>
-                        <div class="form_group">
-                            <label for="expense_time">Time</label>
-                            <input id="expense_time" name="time" type="time" required>
-                        </div>
+                    <div class="form_group">
+                        <label for="transaction_date">Date spent</label>
+                        <input
+                            id="transaction_date"
+                            name="transaction_date"
+                            type="date"
+                            value="{{ form_values.get('transaction_date', '') }}"
+                            required
+                        >
                     </div>
                     <div class="form_buttons">
-                        <button type="submit">Save expense</button>
-                        <a href="/dashboard">Cancel</a>
+                        <button class="save_button" type="submit">Save expense</button>
+                        <a class="cancel_button" href="/dashboard">Cancel</a>
                     </div>
                 </form>
             </div>

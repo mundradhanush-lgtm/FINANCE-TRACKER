@@ -47,39 +47,63 @@
                 <h1>Add asset</h1>
                 <p>Add something you own to your asset list.</p>
             </div>
+            {% if error %}
+                <p class="form_error">{{ error }}</p>
+            {% endif %}
             <div class="asset_form_box">
                 <h2>Asset details</h2>
                 <form action="/add_asset" method="POST">
                     <div class="form_group">
                         <label for="asset_name">Asset name</label>
-                        <input id="asset_name" name="name" type="text" placeholder="Enter asset name" required>
+                        <input
+                            id="asset_name"
+                            name="asset_name"
+                            type="text"
+                            placeholder="Enter asset name"
+                            value="{{ asset_name|default('', true) }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
                         <label for="asset_type">Asset type</label>
                         <div class="asset_type_box">
-                            <select id="asset_type" name="type" required>
-                                <option value="" selected disabled>Choose an asset type</option>
-                                <option value="cash_savings">Cash and savings</option>
-                                <option value="property">Property</option>
-                                <option value="vehicle">Vehicle</option>
-                                <option value="investment">Investment</option>
-                                <option value="valuable_item">Valuable item</option>
-                                <option value="other">Other</option>
+                            <select id="asset_type" name="asset_type" required>
+                                <option value="" disabled {% if not asset_type %}selected{% endif %}>Choose an asset type</option>
+                                <option value="property" {% if asset_type == "property" %}selected{% endif %}>Property</option>
+                                <option value="vehicle" {% if asset_type == "vehicle" %}selected{% endif %}>Vehicle</option>
+                                <option value="investments" {% if asset_type == "investments" %}selected{% endif %}>Investments</option>
+                                <option value="valuables" {% if asset_type == "valuables" %}selected{% endif %}>Valuable item</option>
+                                <option value="business" {% if asset_type == "business" %}selected{% endif %}>Business</option>
+                                <option value="other" {% if asset_type == "other" %}selected{% endif %}>Other</option>
                             </select>
                             <div class="asset_type_arrow">⌄</div>
                         </div>
                     </div>
                     <div class="form_group">
-                        <label for="asset_value">Estimated value</label>
-                        <input id="asset_value" name="value" type="number" min="0" step="0.01" placeholder="Enter estimated value" required>
+                        <label for="current_value">Estimated value ({{ currency }})</label>
+                        <input
+                            id="current_value"
+                            name="current_value"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter estimated value"
+                            value="{{ current_value|default('', true) }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
-                        <label for="asset_notes">Notes (optional)</label>
-                        <textarea id="asset_notes" name="notes" rows="4" placeholder="Add a note about this asset"></textarea>
+                        <label for="notes">Notes (optional)</label>
+                        <textarea
+                            id="notes"
+                            name="notes"
+                            rows="4"
+                            placeholder="Add a note about this asset"
+                        >{{ notes|default('', true) }}</textarea>
                     </div>
                     <div class="form_buttons">
-                        <button type="submit">Save asset</button>
-                        <a href="/asset_manager">Cancel</a>
+                        <button class="save_button" type="submit">Save asset</button>
+                        <a class="cancel_button" href="/asset_manager">Cancel</a>
                     </div>
                 </form>
             </div>

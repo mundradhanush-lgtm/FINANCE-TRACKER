@@ -323,6 +323,40 @@ body{
     font-size:15px;
 }
 
+.recent_transaction_list{
+    margin-top:15px;
+    border:1px solid #e3e9e4;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.recent_transaction_row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    padding:18px 20px;
+    border-bottom:1px solid #e7ece8;
+}
+
+.recent_transaction_row:last-child{
+    border-bottom:0;
+}
+
+.recent_transaction_row small{
+    display:block;
+    margin-top:5px;
+    color:#7b867f;
+}
+
+.income_amount{
+    color:#20583f;
+}
+
+.expense_amount{
+    color:#a94b42;
+}
+
 @media(max-width:800px){
     body{
         padding:10px;

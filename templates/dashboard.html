@@ -44,54 +44,94 @@
                 </div>
             </div>
             <div class="Welcome">
-                <h1>Welcome to the dashboard</h1>
+                <h1>Welcome to the Dashboard</h1>
                 <p>Your finance overview will take shape as you start tracking</p>
             </div>
             <div class="balance_box">
-                <div class="small_heading">Total current value</div>
-                <h2>Not available yet</h2>
-                <p>Your available balance and assets from setup are included in this total.</p>
-                <div class="small_note">Your total will appear here when your starting details are saved.</div>
+                <div class="small_heading">TOTAL CURRENT VALUE</div>
+                <h2>{{ currency }} {{ "%.2f"|format(total_current_value) }}</h2>
+                <p>Your starting savings and saved assets are included in this total.</p>
+                <div class="small_note">
+                    Starting savings: {{ currency }} {{ "%.2f"|format(starting_balance) }}
+                </div>
             </div>
             <div class="assets_note">
-                The assets you added during setup are included in your total current value.
+                Asset value included: {{ currency }} {{ "%.2f"|format(asset_total) }}
             </div>
             <div class="add_buttons">
                 <a class="add_button" href="/add_expenses">− &nbsp; Add expense</a>
-
                 <a class="add_button" href="/add_income">+ &nbsp; Add income</a>
             </div>
             <div class="month_section">
                 <div class="section_title">
                     <h2>This month</h2>
-                    <span>December 2026</span>
+                    <span>{{ month_name }}</span>
                 </div>
                 <div class="month_boxes">
                     <div class="month_box">
                         <p>Income</p>
-                        <strong>No entries yet</strong>
-                        <small>Add income to see it summarized here</small>
+                        {% if month_transaction_count %}
+                            <strong>{{ currency }} {{ "%.2f"|format(month_income) }}</strong>
+                        {% else %}
+                            <strong>No entries yet</strong>
+                        {% endif %}
+                        <small>Income recorded this month</small>
                     </div>
                     <div class="month_box">
                         <p>Expenses</p>
-                        <strong>No entries yet</strong>
-                        <small>Add expenses to see them summarized here</small>
+                        {% if month_transaction_count %}
+                            <strong>{{ currency }} {{ "%.2f"|format(month_expenses) }}</strong>
+                        {% else %}
+                            <strong>No entries yet</strong>
+                        {% endif %}
+                        <small>Expenses recorded this month</small>
                     </div>
                     <div class="month_box">
                         <p>Profit or loss</p>
-                        <strong>Waiting for entries</strong>
-                        <small>Your monthly result will show here</small>
+                        {% if month_transaction_count %}
+                            {% if month_net < 0 %}
+                                <strong>−{{ currency }} {{ "%.2f"|format(-month_net) }}</strong>
+                            {% else %}
+                                <strong>{{ currency }} {{ "%.2f"|format(month_net) }}</strong>
+                            {% endif %}
+                        {% else %}
+                            <strong>Waiting for entries</strong>
+                        {% endif %}
+                        <small>Income minus expenses</small>
                     </div>
                 </div>
             </div>
             <div class="activity">
                 <h2>Recent activity</h2>
-                <div class="empty_message">
-                    <div class="plus_circle">+</div>
-                    <strong>Nothing recorded yet</strong>
-                    <p>Your income and expenses will appear here after you add your first entry.</p>
-                    <p>Each entry will include its amount and the date and time it was added.</p>
-                </div>
+                {% if recent_transactions %}
+                    <div class="recent_transaction_list">
+                        {% for transaction in recent_transactions %}
+                            <div class="recent_transaction_row">
+                                <div>
+                                    <strong>{{ transaction[0] }}</strong>
+                                    <small>{{ transaction[1] }} · {{ transaction[4] }}</small>
+                                </div>
+
+                                {% if transaction[2] == "income" %}
+                                    <strong class="income_amount">
+                                        +{{ currency }} {{ "%.2f"|format(transaction[3]) }}
+                                    </strong>
+                                {% else %}
+                                    <strong class="expense_amount">
+                                        −{{ currency }} {{ "%.2f"|format(transaction[3]) }}
+                                    </strong>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty_message">
+                        <div class="plus_circle">+</div>
+                        <strong>Nothing recorded yet</strong>
+                        <p>Your income and expenses will appear here after you add your first entry.</p>
+                        <p>Each entry will include its amount and date.</p>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>

@@ -34,7 +34,9 @@
             </div>
             <button class="verify" type="submit">Verify email</button>
         </form>
-        <span class="code_error">Didn't receive the code?<span class="resend"><button type="button"><b>Resend code</b></button></span></span><br>
+        <form class="resend_form" action="/resend_code" method="POST">
+            <button class="resend_button" type="submit">Resend code</button>
+        </form>
         <a class="different_email" href="/signup"><b>Use a different email address</b></a><br>
         <hr>
         <p>The verification code is private. Never share it with anyone.</p>

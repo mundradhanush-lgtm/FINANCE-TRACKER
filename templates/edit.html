@@ -47,40 +47,65 @@
                 <h1>Edit asset</h1>
                 <p>Change the details of this asset.</p>
             </div>
+            {% if error %}
+                <p class="form_error">{{ error }}</p>
+            {% endif %}
             <div class="asset_form_box">
                 <h2>Asset details</h2>
-                <form action="/edit" method="POST">
+                <form action="/edit?asset_id={{ asset[0] }}" method="POST">
+                    <input type="hidden" name="asset_id" value="{{ asset[0] }}">
                     <div class="form_group">
                         <label for="asset_name">Asset name</label>
-                        <input id="asset_name" name="name" type="text" placeholder="Enter asset name" required>
+                        <input
+                            id="asset_name"
+                            name="asset_name"
+                            type="text"
+                            value="{{ asset[1] }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
                         <label for="asset_type">Asset type</label>
                         <div class="asset_type_box">
-                            <select id="asset_type" name="type" required>
-                                <option value="" selected disabled>Choose an asset type</option>
-                                <option value="cash_savings">Cash and savings</option>
-                                <option value="property">Property</option>
-                                <option value="vehicle">Vehicle</option>
-                                <option value="investment">Investment</option>
-                                <option value="valuable_item">Valuable item</option>
-                                <option value="other">Other</option>
+                            <select id="asset_type" name="asset_type" required>
+                                <option value="property" {% if asset[2] == "property" %}selected{% endif %}>Property</option>
+                                <option value="vehicle" {% if asset[2] == "vehicle" %}selected{% endif %}>Vehicle</option>
+                                <option value="investments" {% if asset[2] == "investments" %}selected{% endif %}>Investments</option>
+                                <option value="valuables" {% if asset[2] == "valuables" %}selected{% endif %}>Valuable item</option>
+                                <option value="business" {% if asset[2] == "business" %}selected{% endif %}>Business</option>
+                                <option value="other" {% if asset[2] == "other" %}selected{% endif %}>Other</option>
                             </select>
                             <div class="asset_type_arrow">⌄</div>
                         </div>
                     </div>
                     <div class="form_group">
-                        <label for="asset_value">Estimated value</label>
-                        <input id="asset_value" name="value" type="number" min="0" step="0.01" placeholder="Enter estimated value" required>
+                        <label for="current_value">Estimated value ({{ currency }})</label>
+                        <input
+                            id="current_value"
+                            name="current_value"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            value="{{ asset[3] }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
-                        <label for="asset_notes">Notes (optional)</label>
-                        <textarea id="asset_notes" name="notes" rows="4" placeholder="Add a note about this asset"></textarea>
+                        <label for="notes">Notes (optional)</label>
+                        <textarea id="notes" name="notes" rows="4">{{ asset[4] or "" }}</textarea>
                     </div>
                     <div class="form_buttons">
                         <button class="save_button" type="submit">Save changes</button>
                         <a class="cancel_button" href="/asset_manager">Cancel</a>
-                        <button class="delete_button" type="submit" formaction="/delete_asset" onclick="return confirm('Are you sure you want to delete this asset?');">Delete asset</button>
+                        <button
+                            class="delete_button"
+                            type="submit"
+                            formaction="/asset_manager"
+                            formmethod="POST"
+                            onclick="return confirm('Are you sure you want to delete this asset?');"
+                        >
+                            Delete asset
+                        </button>
                     </div>
                 </form>
             </div>

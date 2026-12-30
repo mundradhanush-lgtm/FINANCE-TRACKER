@@ -45,46 +45,60 @@
             </div>
             <div class="page_heading">
                 <h1>Add income</h1>
-                <p>Record money you received and keep your monthly totals current.</p>
+                <p>Record money you received.</p>
             </div>
+            {% if error %}
+                <p class="form_error">{{ error }}</p>
+            {% endif %}
             <div class="transaction_form_box">
                 <h2>Income details</h2>
                 <form action="/add_income" method="POST">
                     <div class="form_group">
-                        <label for="income_amount">Amount</label>
-                        <input id="income_amount" name="amount" type="number" min="0" step="0.01" placeholder="Enter amount" required>
+                        <label for="description">What was the income for?</label>
+                        <input
+                            id="description"
+                            name="description"
+                            type="text"
+                            placeholder="For example, monthly pay"
+                            value="{{ form_values.get('description', '') }}"
+                            required
+                        >
                     </div>
                     <div class="form_group">
-                        <label for="income_category">Income type</label>
-                        <div class="category_box">
-                            <select id="income_category" name="category" required>
-                                <option value="" selected disabled>Choose an income type</option>
-                                <option value="salary">Salary</option>
-                                <option value="gift">Gift</option>
-                                <option value="investment">Investment</option>
-                                <option value="allowance">Allowance</option>
-                                <option value="other">Other</option>
-                            </select>
-                            <div class="category_arrow">⌄</div>
-                        </div>
+                        <label for="category">Income category</label>
+                        <select id="category" name="category" required>
+                            <option value="" disabled {% if not form_values.get('category') %}selected{% endif %}>Choose a category</option>
+                            {% for category in categories %}
+                                <option value="{{ category }}" {% if form_values.get('category') == category %}selected{% endif %}>{{ category }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                     <div class="form_group">
-                        <label for="income_description">Description</label>
-                        <input id="income_description" name="description" type="text" placeholder="What was this income for?">
+                        <label for="amount">Amount ({{ currency }})</label>
+                        <input
+                            id="amount"
+                            name="amount"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            value="{{ form_values.get('amount', '') }}"
+                            required
+                        >
                     </div>
-                    <div class="form_row">
-                        <div class="form_group">
-                            <label for="income_date">Date</label>
-                            <input id="income_date" name="date" type="date" required>
-                        </div>
-                        <div class="form_group">
-                            <label for="income_time">Time</label>
-                            <input id="income_time" name="time" type="time" required>
-                        </div>
+                    <div class="form_group">
+                        <label for="transaction_date">Date received</label>
+                        <input
+                            id="transaction_date"
+                            name="transaction_date"
+                            type="date"
+                            value="{{ form_values.get('transaction_date', '') }}"
+                            required
+                        >
                     </div>
                     <div class="form_buttons">
-                        <button type="submit">Save income</button>
-                        <a href="/dashboard">Cancel</a>
+                        <button class="save_button" type="submit">Save income</button>
+                        <a class="cancel_button" href="/dashboard">Cancel</a>
                     </div>
                 </form>
             </div>
