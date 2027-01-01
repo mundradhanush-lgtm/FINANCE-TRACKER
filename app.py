@@ -1,18 +1,18 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from werkzeug.security import generate_password_hash, check_password_hash
 from dotenv import load_dotenv
-from email.message import EmailMessage
 import sqlite3
 import os
 import secrets
-import smtplib
-import ssl
 import time
 import calendar
 from datetime import date, datetime
 import database
+import resend
 
 load_dotenv()
+
+resend.api_key=os.environ["RESEND_API_KEY"]
 
 app=Flask(__name__)
 app.secret_key=os.environ["SECRET_KEY"]
@@ -20,42 +20,26 @@ app.secret_key=os.environ["SECRET_KEY"]
 database_path=os.path.join(app.root_path, "finance.db")
 
 def send_verification_email(email, code):
-    message=EmailMessage()
-    message["Subject"]="Finance Tracker verification code"
-    message["From"]=os.environ["GMAIL_EMAIL"]
-    message["To"]=email
-
-    message.set_content(
-        f"Your Finance Tracker verification code is {code}.\n"
-        "This code expires in 10 minutes."
-    )
-
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as server:
-        server.starttls(context=ssl.create_default_context())
-        server.login(
-            os.environ["GMAIL_EMAIL"],
-            os.environ["GMAIL_APP_PASSWORD"]
+    resend.Emails.send({
+        "from": "Finance Tracker <no-reply@digifinancetracker.com>",
+        "to": [email],
+        "subject": "Finance Tracker verification code",
+        "text": (
+            f"Your Finance Tracker verification code is {code}.\n"
+            "This code expires in 10 minutes."
         )
-        server.send_message(message)
+    })
 
 def send_password_reset_email(email, code):
-    message=EmailMessage()
-    message["Subject"]="Finance Tracker password reset code"
-    message["From"]=os.environ["GMAIL_EMAIL"]
-    message["To"]=email
-
-    message.set_content(
-        f"Your Finance Tracker password reset code is {code}.\n"
-        "This code expires in 10 minutes."
-    )
-
-    with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as server:
-        server.starttls(context=ssl.create_default_context())
-        server.login(
-            os.environ["GMAIL_EMAIL"],
-            os.environ["GMAIL_APP_PASSWORD"]
+    resend.Emails.send({
+        "from": "Finance Tracker <no-reply@digifinancetracker.com>",
+        "to": [email],
+        "subject": "Finance Tracker password reset code",
+        "text": (
+            f"Your Finance Tracker password reset code is {code}.\n"
+            "This code expires in 10 minutes."
         )
-        server.send_message(message)
+    })
 
 def create_verification_code():
     return f"{secrets.randbelow(1000000):06d}"
@@ -116,10 +100,9 @@ def send_new_code():
         try:
             send_verification_email(user[0], code)
 
-        except (smtplib.SMTPException, OSError) as error:
+        except Exception as error:
             print("Email error:", type(error).__name__)
             print("Email details:", repr(error))
-            print("SMTP status:", getattr(error, "smtp_code", "Unavailable"))
 
             return render_template(
                 "email_verification.html",
@@ -1270,7 +1253,8 @@ def forgot_password():
 
                 try:
                     send_password_reset_email(email, code)
-                except (smtplib.SMTPException, OSError):
+                except Exception as error:
+                    print("Password reset email error:", repr(error))
                     cursor.execute(
                         """
                         UPDATE users
