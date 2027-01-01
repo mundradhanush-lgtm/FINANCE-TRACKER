@@ -118,6 +118,7 @@ def send_new_code():
 
         except (smtplib.SMTPException, OSError) as error:
             print("Email error:", type(error).__name__)
+            print("Email details:", repr(error))
             print("SMTP status:", getattr(error, "smtp_code", "Unavailable"))
 
             return render_template(
