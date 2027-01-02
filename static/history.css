@@ -449,3 +449,38 @@ body{
         padding-left:15px;
     }
 }
+
+.main,
+.month_box,
+.transaction_list {
+    min-width: 0;
+}
+
+.page_heading h1,
+.page_heading p,
+.month_box p,
+.month_box strong,
+.transactions_heading h2,
+.history_note {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+    .top_bar {
+        flex-wrap: wrap;
+    }
+
+    .month_heading form {
+        flex-wrap: wrap;
+    }
+
+    .filters {
+        width: 100%;
+    }
+
+    .filters select,
+    .filters input,
+    .filters button {
+        max-width: 100%;
+    }
+}

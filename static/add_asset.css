@@ -315,3 +315,32 @@ body{
         padding:20px;
     }
 }
+
+.main,
+.asset_form_box,
+.form_group {
+    min-width: 0;
+}
+
+.page_heading h1,
+.page_heading p,
+.asset_form_box h2,
+.form_group label {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+    .top_bar {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .form_buttons {
+        flex-wrap: wrap;
+    }
+
+    .form_buttons button,
+    .form_buttons a {
+        max-width: 100%;
+    }
+}

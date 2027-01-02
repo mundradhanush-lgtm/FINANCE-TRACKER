@@ -1,42 +1,44 @@
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    margin:0;
-    padding:20px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    min-height:100vh;
-    font-family:Arial, sans-serif;
-    background-color:#ffffff;
-    color:#25332b;
+body {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #25332b;
+    line-height: 1.5;
 }
 
-p{
-    color:grey;
+p {
+    color: grey;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
-.verificaion_code{
-    text-align:left;
-    width:100%;
-    max-width:700px;
-    box-sizing:border-box;
+.verificaion_code {
+    text-align: left;
+    width: 100%;
+    max-width: 700px;
 }
 
-.verify{
-    width:100%;
-    min-height:45px;
-    padding:12px 20px;
-    background-color:#20583F;
-    color:#ffffff;
-    border:none;
-    border-radius:15px;
-    font-size:15px;
-    cursor:pointer;
+.verify {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 20px;
+    background-color: #20583F;
+    color: #ffffff;
+    border: none;
+    border-radius: 15px;
+    font-size: 15px;
+    cursor: pointer;
 }
 
 input {
@@ -45,107 +47,105 @@ input {
     width: 100%;
     max-width: 700px;
     height: 45px;
-    box-sizing: border-box;
+    padding: 10px 15px;
+    border: 1px solid #dfe6e0;
+    border-radius: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
 }
 
-.email_address{
-    color:#2F7655;
-    line-height:1.5;
-    margin-bottom:24px;
+.email_address {
+    color: #2F7655;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    overflow-wrap: anywhere;
 }
 
-.alert{
-    margin-bottom:0px;
-    color:grey;
-    line-height:1.5;
-    margin-top:20px;
+.alert {
+    margin-bottom: 0;
+    color: grey;
+    line-height: 1.6;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
 }
 
-h1{
-    margin-bottom:5px;
+h1 {
+    margin-bottom: 8px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
-.verificaion_code{
-    text-align: left;
+.different_email {
+    color: #2F7655;
+    text-decoration: none;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.different_email:hover {
+    color: #20583F;
+}
+
+.different_email:visited {
+    color: #2F7655;
+}
+
+.different_email:active {
+    color: blue;
+}
+
+hr {
+    background-color: #303234;
+    height: 5px;
     width: 100%;
     max-width: 700px;
-    box-sizing: border-box;
 }
 
-.different_email{
-    color:#2F7655;
-    text-decoration:none;
-    line-height:1.5;
-    margin-top:10px;
+.code_error {
+    color: grey;
+    line-height: 1.6;
+    margin-top: 30px;
+    overflow-wrap: anywhere;
 }
 
-.different_email:hover{
-    color:#20583F;
+.resend_form {
+    margin: 15px 0;
 }
 
-.different_email:visited{
-    color:#2F7655
+.resend_button {
+    padding: 8px 18px;
+    color: #2F7655;
+    background-color: #edf5ef;
+    border: 1px solid #d8e3da;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    cursor: pointer;
 }
 
-.different_email:active{
-    color:blue;
+.resend_button:hover {
+    background-color: #e1eee5;
 }
 
-hr{
-    background-color:#303234;
-    height:5px;
-    width:100%;
-    max-width:700px;
+form {
+    width: 100%;
+    max-width: 700px;
 }
 
-.code_error{
-    color:grey;
-    line-height:1.5;
-    margin-top:30px;
+input:focus {
+    outline: 2px solid #2F7655;
 }
 
-.resend_form{
-    margin:15px 0;
+.signup_error {
+    color: #a94b42;
+    margin: 15px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-.resend_button{
-    padding:8px 18px;
-    color:#2F7655;
-    background-color:#edf5ef;
-    border:1px solid #d8e3da;
-    border-radius:8px;
-    font-family:Arial, sans-serif;
-    font-size:15px;
-    cursor:pointer;
-}
-
-.resend_button:hover{
-    background-color:#e1eee5;
-}
-
-form{
-    width:100%;
-    max-width:700px;
-}
-
-input{
-    margin-top:10px;
-    margin-bottom:20px;
-    width:100%;
-    height:45px;
-    padding:10px 15px;
-    border:1px solid #dfe6e0;
-    border-radius:10px;
-    font-family:Arial, sans-serif;
-    font-size:15px;
-}
-
-input:focus{
-    outline:2px solid #2F7655;
-}
-
-.signup_error{
-    color:#a94b42;
-    margin:15px 0;
-    font-size:15px;
+@media (max-width: 600px) {
+    body {
+        padding: 20px 15px;
+    }
 }

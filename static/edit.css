@@ -336,3 +336,32 @@ body{
         margin-left:0;
     }
 }
+
+.main,
+.asset_form_box,
+.form_group {
+    min-width: 0;
+}
+
+.page_heading h1,
+.page_heading p,
+.asset_form_box h2,
+.form_group label {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+    .top_bar {
+        flex-wrap: wrap;
+    }
+
+    .form_buttons {
+        flex-wrap: wrap;
+    }
+
+    .save_button,
+    .cancel_button,
+    .delete_button {
+        max-width: 100%;
+    }
+}

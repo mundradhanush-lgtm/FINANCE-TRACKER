@@ -298,3 +298,32 @@ body{
     background-position:right 15px center;
     background-size:16px;
 }
+
+.main,
+.transaction_form_box,
+.form_group {
+    min-width: 0;
+}
+
+.page_heading h1,
+.page_heading p,
+.transaction_form_box h2,
+.form_group label {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 500px) {
+    .top_bar {
+        flex-wrap: wrap;
+    }
+
+    .form_group input,
+    .form_group select {
+        max-width: 100%;
+    }
+
+    .save_button,
+    .cancel_button {
+        width: 100%;
+    }
+}
